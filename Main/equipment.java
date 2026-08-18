@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class equipment {
     int ID;
     String name;
@@ -18,6 +21,52 @@ public class equipment {
         if (score >= 20) return "\u001B[38;5;208m"; // orange
         return "\u001B[31m"; // red
 }
+
+    public List<equipment> getLowHealthEquipment(List<equipment> equipmentList) {
+        List<equipment> lowHealthList = new ArrayList<>();
+        for (equipment eq : equipmentList) {
+            if (eq.getHealthScore() < 40) {
+                lowHealthList.add(eq);
+            }
+        }
+        return lowHealthList;
+    }
+
+    public List<equipment> getMediumHealthEquipment(List<equipment> equipmentList) {
+        List<equipment> mediumHealthList = new ArrayList<>();
+        for (equipment eq : equipmentList) {
+            if (eq.getHealthScore() >= 40 && eq.getHealthScore() < 80) {
+                mediumHealthList.add(eq);
+            }
+        }
+        return mediumHealthList;
+    }
+
+    public List<equipment> getHighHealthEquipment(List<equipment> equipmentList) {
+        List<equipment> highHealthList = new ArrayList<>();
+        for (equipment eq : equipmentList) {
+            if (eq.getHealthScore() >= 80) {
+                highHealthList.add(eq);
+            }
+        }
+        return highHealthList;
+    }
+
+    public List<equipment> getCriticalHealthEquipment(List<equipment> equipmentList) {
+        List<equipment> criticalHealthList = new ArrayList<>();
+        for (equipment eq : equipmentList) {
+            if (eq.getHealthScore() < 20) {
+                criticalHealthList.add(eq);
+            }
+        }
+        return criticalHealthList;
+    }
+
+    public List<equipment> getEquipmentSorted(List<equipment> equipmentList) {
+        equipmentList.sort((eq1, eq2) -> Integer.compare(eq2.getHealthScore(), eq1.getHealthScore()));
+        return equipmentList;
+    }
+
     public String printEquipment() {
         
         return getHealthColor(this.healthScore) + this.name + " - Health Score: " 
